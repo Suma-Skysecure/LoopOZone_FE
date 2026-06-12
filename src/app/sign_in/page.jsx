@@ -1,4 +1,4 @@
-import { SignInPage } from '@/components/features/auth/SignInPage';
+import { SignInPage } from '@/components/auth/SignInPage';
 
 export default function SignInRoute({ searchParams }) {
   const verifiedType = getVerifiedType(searchParams?.verified);

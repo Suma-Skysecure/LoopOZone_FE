@@ -1,4 +1,4 @@
-import { CorporateDetailsPage } from '@/components/features/auth/CorporateDetailsPage';
+import { CorporateDetailsPage } from '@/components/auth/CorporateDetailsPage';
 
 export default function CorporateDetailsRoute() {
   return <CorporateDetailsPage />;

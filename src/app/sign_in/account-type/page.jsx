@@ -1,4 +1,4 @@
-import { AccountTypePage } from '@/components/features/auth/AccountTypePage';
+import { AccountTypePage } from '@/components/auth/AccountTypePage';
 
 export default function AccountTypeRoute() {
   return <AccountTypePage />;

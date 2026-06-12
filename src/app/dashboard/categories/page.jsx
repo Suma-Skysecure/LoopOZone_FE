@@ -131,13 +131,17 @@ export default function DashboardCategoriesPage() {
                   const Icon = getCategoryIcon(icon);
 
                   return (
-                    <article key={title} className="rounded-[16px] border border-[#e1e8e4] bg-white p-7 text-center shadow-[0_10px_26px_rgba(15,23,42,0.04)]">
+                    <Link
+                      key={title}
+                      href={`/dashboard/products?category=${encodeURIComponent(title)}`}
+                      className="block rounded-[16px] border border-[#e1e8e4] bg-white p-7 text-center shadow-[0_10px_26px_rgba(15,23,42,0.04)] transition hover:border-[#2d8f67] hover:shadow-[0_14px_34px_rgba(45,145,100,0.08)] text-decoration-none"
+                    >
                       <span className={['mx-auto flex size-16 items-center justify-center rounded-full', toneClasses[tone]].join(' ')}>
                         <Icon className="size-7" />
                       </span>
-                      <h3 className="mt-5 text-[18px] font-semibold">{title}</h3>
+                      <h3 className="mt-5 text-[18px] font-semibold text-[#17233a]">{title}</h3>
                       {subtitle && <p className="mt-2 text-[13px] font-semibold text-[#a0a9b8]">{subtitle}</p>}
-                    </article>
+                    </Link>
                   );
                 })}
               </div>

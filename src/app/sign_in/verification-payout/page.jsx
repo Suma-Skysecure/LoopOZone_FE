@@ -1,4 +1,4 @@
-import { VerificationPayoutPage } from '@/components/features/auth/VerificationPayoutPage';
+import { VerificationPayoutPage } from '@/components/auth/VerificationPayoutPage';
 
 export default function VerificationPayoutRoute() {
   return <VerificationPayoutPage />;

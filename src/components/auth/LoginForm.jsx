@@ -21,7 +21,7 @@ import {
   setAuthSession,
   storeAuthTokens,
 } from '@/services/client.service';
-import { getKycStatus } from '@/services/kyc.service';
+import { getKycStatus, reuploadKyc } from '@/services/kyc.service';
 
 const trustItems = [
   { label: 'Secure', Icon: ShieldCheck },
@@ -37,6 +37,8 @@ export function LoginForm() {
   const [otpNotice, setOtpNotice] = useState('');
   const [statusMessage, setStatusMessage] = useState('');
   const [isLoading, setIsLoading] = useState(false);
+  const [showKycReuploadButton, setShowKycReuploadButton] = useState(false);
+  const [isReuploading, setIsReuploading] = useState(false);
   const isSubmitDisabled = mobile.trim().length === 0 || isLoading;
   const canVerifyOtp = otpSent && otp.trim().length === 6;
 
@@ -53,6 +55,8 @@ export function LoginForm() {
     setOtp('');
     setOtpNotice('');
     setStatusMessage('');
+    setShowKycReuploadButton(false);
+    setIsReuploading(false);
   }
 
   async function handleSubmit(event) {
@@ -66,6 +70,7 @@ export function LoginForm() {
     setIsLoading(true);
     setStatusMessage('');
     setOtpNotice('');
+    setShowKycReuploadButton(false);
 
     if (!otpSent) {
       try {
@@ -121,6 +126,7 @@ export function LoginForm() {
 
       if (isRejectedKycStatus(accountStatus)) {
         setStatusMessage(getKycRejectionMessage(accountStatus));
+        setShowKycReuploadButton(true);
         setIsLoading(false);
         return;
       }
@@ -145,6 +151,20 @@ export function LoginForm() {
 
       setStatusMessage(getVerifyOtpErrorMessage(error));
       setIsLoading(false);
+    }
+  }
+
+  async function handleKycReupload() {
+    setIsReuploading(true);
+    setStatusMessage('');
+    try {
+      await reuploadKyc();
+      router.push('/sign_in/verification-payout');
+    } catch (error) {
+      setStatusMessage(error?.message || 'Failed to initialize KYC re-upload. Please try again.');
+      setShowKycReuploadButton(true);
+    } finally {
+      setIsReuploading(false);
     }
   }
 
@@ -215,9 +235,22 @@ export function LoginForm() {
         )}
 
         {statusMessage && (
-          <div className="mt-6 flex items-center gap-3 rounded-[11px] border border-[#fecaca] bg-[#fef2f2] px-4 py-4 text-[14px] font-medium text-[#b91c1c]">
-            <AlertCircle className="size-4 shrink-0" />
-            <p>{statusMessage}</p>
+          <div className="mt-6 flex flex-col gap-3 rounded-[11px] border border-[#fecaca] bg-[#fef2f2] px-4 py-4 text-[14px] font-medium text-[#b91c1c]">
+            <div className="flex items-center gap-3">
+              <AlertCircle className="size-4 shrink-0" />
+              <p className="flex-1">{statusMessage}</p>
+            </div>
+            {showKycReuploadButton && (
+              <button
+                type="button"
+                disabled={isReuploading}
+                onClick={handleKycReupload}
+                className="mt-2 flex w-full items-center justify-center gap-2 rounded-lg bg-[#b91c1c] px-4 py-2 text-xs font-semibold text-white transition hover:bg-[#991b1b] active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50"
+              >
+                {isReuploading ? 'Processing...' : 'Re-upload KYC Documents'}
+                <ArrowRight className="size-3.5" />
+              </button>
+            )}
           </div>
         )}
 
